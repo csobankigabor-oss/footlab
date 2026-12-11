@@ -673,6 +673,7 @@ tr.ben td{color:var(--muted)}.sbon{color:#2f8f5b;font-weight:600;font-size:11px}
 }
 @media not all and (min-width:761px) and (min-height:521px){#side{display:none!important}}
 #tourbub{position:fixed;z-index:120;width:290px;max-width:calc(100vw - 24px);background:var(--surface);border:2px solid var(--turf);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.45}#tourbub[hidden]{display:none}#tourbub .btns{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}#tourbub .st{color:var(--muted);font-size:12px}
+#credsa:not([hidden])+#credsb:not([hidden])::before{content:", "}
 </style>
 
 <div class="wrap">
@@ -885,7 +886,7 @@ tr.ben td{color:var(--muted)}.sbon{color:#2f8f5b;font-weight:600;font-size:11px}
   </section>
 </div>
 
-<footer class="credit"><span data-en="This page holds no data; imported data stays in your browser.">Az oldal nem tartalmaz adatot; az importált adat a böngésződben marad.</span> · <span data-en="Pitch drawn as 109.7 × 73.2 m.">A pálya 109,7 × 73,2 m.</span><span id="credsb" hidden></span></footer>
+<footer class="credit"><span data-en="This page holds no data; imported data stays in your browser.">Az oldal nem tartalmaz adatot; az importált adat a böngésződben marad.</span> · <span data-en="Pitch drawn as 109.7 × 73.2 m.">A pálya 109,7 × 73,2 m.</span><span id="credline" hidden> · <span data-en="Data: ">Adatok: </span><span id="credsa" hidden><a href="https://www.thestatsapi.com" target="_blank" rel="noopener">TheStatsAPI</a></span><span id="credsb" hidden><a href="https://statsbomb.com" target="_blank" rel="noopener">StatsBomb</a></span></span></footer>
 <div id="loadbar" class="loadbar"></div>
 <div id="tip" class="tip" role="tooltip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -3603,7 +3604,7 @@ function refreshAll() {
     if (S.route) { const r0 = S.route; S.route = null; applyRoute(r0); }
   }
   S.teamKey = null;
-  { const cs = $("credsb"); if (cs) cs.hidden = ![...S.seasons.values()].some((v) => v.src === "StatsBomb"); }
+  { const vs = [...S.seasons.values()], sb = vs.some((v) => v.src === "StatsBomb" && !(v.cid >= 900000)), sa = vs.some((v) => v.src === "TheStatsAPI"); const a = $("credsb"), b = $("credsa"), c = $("credline"); if (a) a.hidden = !sb; if (b) b.hidden = !sa; if (c) c.hidden = !(sb || sa); }
   const dbi = $("dbinfo"); if (dbi) dbi.innerHTML = S.local ? t("Helyi mód, mentés nélkül", "Local mode, nothing is saved") : `<b>${comps.length}</b> ${t("sorozat", "competitions")} · <b>${S.seasons.size}</b> ${t("szezon", "seasons")} · <b>${[...S.seasons.entries()].reduce((a, [k, v]) => a + (S.cache.has(k) ? S.cache.get(k).size : (v.expected || 0)), 0)}</b> ${t("meccs", "matches")}`;
   $("status").innerHTML = S.local ? `<span>${t("Helyi mód, mentés nélkül", "Local mode, nothing is saved")}</span>` : `<span><b>${comps.length}</b> ${t("sorozat", "competitions")}</span><span><b>${S.seasons.size}</b> ${t("szezon", "seasons")}</span>`;
   renderBanner(); ensureLoaded(); renderAll();
