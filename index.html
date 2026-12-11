@@ -673,6 +673,7 @@ tr.ben td{color:var(--muted)}.sbon{color:#2f8f5b;font-weight:600;font-size:11px}
 }
 @media not all and (min-width:761px) and (min-height:521px){#side{display:none!important}}
 #tourbub{position:fixed;z-index:120;width:290px;max-width:calc(100vw - 24px);background:var(--surface);border:2px solid var(--turf);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.45}#tourbub[hidden]{display:none}#tourbub .btns{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}#tourbub .st{color:var(--muted);font-size:12px}
+footer.credit a{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.clogo{height:22px;width:auto;background:#fff;border-radius:4px;padding:2px 5px;border:1px solid var(--line)}
 #credsa:not([hidden])+#credsb:not([hidden])::before{content:", "}
 </style>
 
@@ -886,7 +887,7 @@ tr.ben td{color:var(--muted)}.sbon{color:#2f8f5b;font-weight:600;font-size:11px}
   </section>
 </div>
 
-<footer class="credit"><span data-en="This page holds no data; imported data stays in your browser.">Az oldal nem tartalmaz adatot; az importált adat a böngésződben marad.</span> · <span data-en="Pitch drawn as 109.7 × 73.2 m.">A pálya 109,7 × 73,2 m.</span><span id="credline" hidden> · <span data-en="Data: ">Adatok: </span><span id="credsa" hidden><a href="https://www.thestatsapi.com" target="_blank" rel="noopener">TheStatsAPI</a></span><span id="credsb" hidden><a href="https://statsbomb.com" target="_blank" rel="noopener">StatsBomb</a></span></span></footer>
+<footer class="credit"><span data-en="This page holds no data; imported data stays in your browser.">Az oldal nem tartalmaz adatot; az importált adat a böngésződben marad.</span> · <span data-en="Pitch drawn as 109.7 × 73.2 m.">A pálya 109,7 × 73,2 m.</span><span id="credline" hidden> · <span data-en="Data: ">Adatok: </span><span id="credsa" hidden><a href="https://www.thestatsapi.com" target="_blank" rel="noopener"><img class="clogo" src="thestatsapi.png" alt="" onerror="this.remove()">TheStatsAPI</a></span><span id="credsb" hidden><a href="https://statsbomb.com" target="_blank" rel="noopener"><img class="clogo" src="statsbomb.png" alt="" onerror="this.remove()">StatsBomb</a></span></span></footer>
 <div id="loadbar" class="loadbar"></div>
 <div id="tip" class="tip" role="tooltip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
